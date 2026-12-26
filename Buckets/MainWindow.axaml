@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Buckets.MainWindow" Title="Buckets" Width="1040" Height="790"
+        MinWidth="760" MinHeight="560" RequestedThemeVariant="Dark">
+  <Window.Styles>
+    <Style Selector="ComboBox">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="#A7BACD"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Margin" Value="0,6,0,0"/>
+    </Style>
+  </Window.Styles>
+  <Grid ColumnDefinitions="308,*" Background="#101722">
+    <ScrollViewer Background="#1B2534">
+      <StackPanel Margin="22" Spacing="9">
+        <TextBlock Text="Buckets" FontSize="28" FontWeight="Bold"/>
+        <TextBlock Text="600 × 600   /   360,000 buckets" Foreground="#67DED0"/>
+        <StackPanel x:Name="Inputs" Spacing="7">
+          <TextBlock Classes="label" Text="Hash algorithm"/>
+          <ComboBox x:Name="Algorithm"/>
+          <TextBlock Classes="label" Text="Key type"/>
+          <ComboBox x:Name="Source"/>
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="6">
+            <TextBlock Classes="label" Text="Load multiplier"/>
+            <TextBlock Classes="label" Grid.Column="1" Text="Key length"/>
+            <TextBox Grid.Row="1" x:Name="LoadFactor" Text="1"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="KeyLength" Text="8"/>
+          </Grid>
+          <CheckBox x:Name="ParallelMode" Content="Use multiple threads"/>
+        </StackPanel>
+        <Button x:Name="Process" Classes="accent" Content="Process image" Click="Run"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+        <ProgressBar x:Name="ProgressBar" Height="4"/>
+        <Separator Margin="0,6"/>
+        <TextBlock Text="Display" FontSize="18" FontWeight="SemiBold"/>
+        <ComboBox x:Name="Mode" SelectedIndex="0">
+          <ComboBoxItem>Gradient map</ComboBoxItem>
+          <ComboBoxItem>3D surface</ComboBoxItem>
+        </ComboBox>
+        <CheckBox x:Name="ColorMode" Content="Full color"/>
+        <StackPanel x:Name="SurfaceOptions" IsVisible="False" Spacing="6">
+          <TextBlock Classes="label" Text="Adjustment · higher flattens peaks"/>
+          <NumericUpDown x:Name="Adjustment" Minimum="1" Maximum="32767" Value="12" FormatString="0"/>
+          <Button Content="Reset camera" Click="Reset"/>
+        </StackPanel>
+        <Button x:Name="Save" Content="Save image…" IsEnabled="False" Click="SaveImage"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+      </StackPanel>
+    </ScrollViewer>
+    <Grid Grid.Column="1" Margin="24" RowDefinitions="Auto,*,Auto,Auto" RowSpacing="14">
+      <TextBlock x:Name="Heading" Text="Bucket distribution" FontSize="21" FontWeight="SemiBold"/>
+      <Border Grid.Row="1" Background="#151C28" CornerRadius="8" ClipToBounds="True">
+        <Grid>
+          <TextBlock x:Name="Placeholder" Text="Select Process image to generate a map."
+                     HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#AAC0D8"/>
+          <Image x:Name="Plot" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="None"/>
+        </Grid>
+      </Border>
+      <TextBlock Grid.Row="2" x:Name="Hint" Foreground="#A7BACD" TextWrapping="Wrap"
+                 Text="Brighter pixels indicate more keys per bucket."/>
+      <StackPanel Grid.Row="3" Spacing="5">
+        <TextBlock x:Name="Stats" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Status" Foreground="#67DED0" TextWrapping="Wrap" Text="Ready"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

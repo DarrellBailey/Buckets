@@ -97,7 +97,7 @@ namespace Buckets
             var stack = new Stack<char>();
             while (num > 0)
             {
-                stack.Push(charsAlphaNumeric[(int)num % charsAlphaNumeric.Length]);
+                stack.Push(charsAlphaNumeric[(int)(num % charsAlphaNumeric.Length)]);
                 num /= charsAlphaNumeric.Length;
             }
             return new string(stack.ToArray());
@@ -113,10 +113,11 @@ namespace Buckets
             var stack = new Stack<char>();
             while (num > 0)
             {
-                stack.Push(charsAlphaNumericSpecial[(int)num % charsAlphaNumericSpecial.Length]);
+                stack.Push(charsAlphaNumericSpecial[(int)(num % charsAlphaNumericSpecial.Length)]);
                 num /= charsAlphaNumericSpecial.Length;
             }
             return new string(stack.ToArray());
         }
     }
 }
+
